@@ -1,0 +1,355 @@
+.icone-carrinho {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 1rem;
+}
+
+#badge-carrinho {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #d3ad7f;
+    color: #13131a;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 1.8rem;
+    min-height: 1.8rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay-carrinho {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+}
+
+.overlay-carrinho.ativo {
+    display: block;
+}
+
+.painel-carrinho {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 400px;
+    height: 100vh;
+    background-color: #13131a;
+    border-left: 0.1rem solid rgba(255, 255, 255, 0.15);
+    z-index: 101;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.35s ease;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.painel-carrinho.aberto {
+    right: 0;
+}
+
+.painel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.1rem solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.painel-header h2 {
+    color: #d3ad7f;
+    font-size: 2.2rem;
+}
+
+.fechar-painel {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.fechar-painel:hover {
+    color: #d3ad7f;
+}
+
+.lista-carrinho {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.lista-carrinho::-webkit-scrollbar {
+    width: 4px;
+}
+
+.lista-carrinho::-webkit-scrollbar-thumb {
+    background: #d3ad7f;
+    border-radius: 2px;
+}
+
+.carrinho-vazio {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1.6rem;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.carrinho-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+.carrinho-item img {
+    width: 5.5rem;
+    height: 5.5rem;
+    object-fit: contain;
+}
+
+.carrinho-item-info {
+    flex: 1;
+}
+
+.carrinho-item-info h4 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.carrinho-item-info span {
+    color: #d3ad7f;
+    font-size: 1.4rem;
+}
+
+.carrinho-item-controles {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.carrinho-item-controles button {
+    background: rgba(211, 173, 127, 0.2);
+    border: none;
+    color: #d3ad7f;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.8rem;
+    cursor: pointer;
+    border-radius: 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.carrinho-item-controles button:hover {
+    background: #d3ad7f;
+    color: #13131a;
+}
+
+.carrinho-item-controles span {
+    color: #ffffff;
+    font-size: 1.6rem;
+    min-width: 1.5rem;
+    text-align: center;
+}
+
+.remover-item {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    padding: 0.3rem;
+}
+
+.remover-item:hover {
+    opacity: 1;
+}
+
+.painel-footer {
+    border-top: 0.1rem solid rgba(255, 255, 255, 0.15);
+    padding-top: 2rem;
+    margin-top: 1rem;
+}
+
+#total-carrinho {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-align: right;
+}
+
+.btn-esvaziar {
+    width: 100%;
+    padding: 1rem;
+    background: transparent;
+    color: #d3ad7f;
+    border: 0.1rem solid #d3ad7f;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+    margin-bottom: 1rem;
+}
+
+.btn-esvaziar:hover {
+    background: #d3ad7f;
+    color: #13131a;
+}
+
+.btn-finalizar {
+    width: 100%;
+    padding: 1.2rem;
+    background: #d3ad7f;
+    color: #13131a;
+    border: none;
+    font-size: 1.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, letter-spacing 0.2s;
+    text-transform: uppercase;
+}
+
+.btn-finalizar:hover {
+    background: #c49a6c;
+    letter-spacing: 1px;
+}
+
+@media (max-width:500px) {
+    .painel-carrinho {
+        width: 100vw;
+        right: -100vw;
+    }
+}
+
+.barra-pesquisa {
+    position: fixed;
+    top: 113px;
+    left: 0;
+    right: 0;
+    background-color: #13131a;
+    border-bottom: 0.1rem solid rgba(255, 255, 255, 0.15);
+    padding: 0 2rem;
+    max-height: 0;
+    overflow: visible;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    z-index: 98;
+    display: none;
+}
+
+.barra-pesquisa.ativa {
+    display: block;
+}
+
+#input-pesquisa {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.07);
+    border: 0.1rem solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 1.6rem;
+    padding: 0.8rem 1.5rem;
+    outline: none;
+    font-family: "Roboto", sans-serif;
+    box-sizing: border-box;
+}
+
+#input-pesquisa::placeholder {
+    color: rgba(211, 173, 127, 0.35);
+}
+
+#input-pesquisa:focus {
+    border-color: #d3ad7f;
+}
+
+.icone-pesquisa {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 1rem;
+}
+
+.resultados-pesquisa {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #13131a;
+    border: 0.1rem solid rgba(255, 255, 255, 0.015);
+    border-top: none;
+    z-index: 99;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.resultados-pesquisa.ativo {
+    display: block;
+}
+
+.resultado-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.resultado-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.resultado-item img {
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+}
+
+.resultado-item h4 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.resultado-item span {
+    color: #d3ad7f;
+    font-size: 1.3rem;
+}
+
+.sem-resultados {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 2rem;
+}
+
+.pesquisa-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.barra-pesquisa.ativa .pesquisa-wrapper {
+    overflow: visible;
+}

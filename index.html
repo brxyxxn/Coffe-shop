@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="carrinho.css">
     <title>Cafeteria</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,14 +28,47 @@
             </nav>
 
             <div class="icons">
-                <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/ffffff/search--v1.png"
-                    alt="search--v1" />
-                </img>
-                <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/ffffff/shopping-cart--v1.png"
-                    alt="shopping-cart--v1"> </img>
+                <div class="icone-pesquisa" onclick="togglePesquisa()">
+                    <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/ffffff/search--v1.png"
+                        alt="search--v1" style="cursor: pointer;" />
+                </div>
+                <div class="icone-carrinho" onclick="toggleCarrinho()">
+                    <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/ffffff/shopping-cart--v1.png"
+                        alt="carrinho" />
+                    <span id="badge-carrinho" style="display:none;">0</span>
+                </div>
             </div>
+
         </section>
     </header>
+
+
+    <div id="overlay-carrinho" class="overlay-carrinho" onclick="toggleCarrinho()"></div>
+
+
+    <div id="painel-carrinho" class="painel-carrinho">
+        <div class="painel-header">
+            <h2>🛒 Carrinho</h2>
+            <button class="fechar-painel" onclick="toggleCarrinho()">✕</button>
+        </div>
+
+        <div id="lista-carrinho" class="lista-carrinho">
+            <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+        </div>
+
+        <div class="painel-footer">
+            <p id="total-carrinho">Total: R$ 0,00</p>
+            <button class="btn-esvaziar" onclick="esvaziarCarrinho()">Esvaziar carrinho</button>
+            <button class="btn-finalizar" onclick="finalizarPedido()">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <div id="barra-pesquisa" class="barra-pesquisa">
+        <div class="pesquisa-wrapper">
+            <input type="text" id="input-pesquisa" placeholder="Buscar no menu..." oninput="pesquisarMenu()"> </input>
+            <div id="resultados-pesquisa" class="resultados-pesquisa"></div>
+        </div>
+    </div>
 
     <div class="home-container">
         <section id="home">
@@ -79,45 +113,58 @@
 
             <div class="box">
                 <img src="img/menu-1.png" alt="item-1">
-                <h3>Café Coado</h3>
+                <h3>Café Espresso</h3>
                 <div class="price">R$15,99 <span>R$20,99</span></div>
-                <a href="#" class="btn">Adicione ao carrinho</a>
+                <a href="#" class="btn"
+                    onclick="adicionarAoCarrinho('Café Espresso', 15.99, 'img/menu-1.png'); return false;">Adicione ao
+                    carrinho</a>
             </div>
 
             <div class="box">
                 <img src="img/menu-2.png" alt="item-2">
-                <h3>Café Coado</h3>
+                <h3>Cappuccino</h3>
                 <div class="price">R$12,50 <span>R$15,99</span></div>
-                <a href="#" class="btn">Adicione ao carrinho</a>
+                <a href="#" class="btn"
+                    onclick="adicionarAoCarrinho('Cappuccino', 12.50, 'img/menu-2.png'); return false;">Adicione ao
+                    carrinho</a>
             </div>
 
             <div class="box">
                 <img src="img/menu-3.png" alt="item-3">
-                <h3>Café Coado</h3>
+                <h3>Café Latte</h3>
                 <div class="price">R$13,99 <span>R$17,99</span></div>
-                <a href="#" class="btn">Adicione ao carrinho</a>
+                <a href="#" class="btn"
+                    onclick="adicionarAoCarrinho('Café Latte', 13.99, 'img/menu-3.png'); return false;">Adicione ao
+                    carrinho</a>
             </div>
 
             <div class="box">
                 <img src="img/menu-4.png" alt="item-4">
-                <h3>Café Coado</h3>
+                <h3>Café Mocha</h3>
                 <div class="price">R$10,99 <span>R$14,99</span></div>
-                <a href="#" class="btn">Adicione ao carrinho</a>
+                <a href="#" class="btn"
+                    onclick="adicionarAoCarrinho('Café Mocha', 10.99, 'img/menu-4.png'); return false;">Adicione ao
+                    carrinho</a>
             </div>
 
             <div class="box">
                 <img src="img/menu-5.png" alt="item-5">
-                <h3>Café Coado</h3>
+                <h3>Café Gelado</h3>
                 <div class="price">R$9,90 <span>R$12,13</span></div>
-                <a href="#" class="btn">Adicione ao carrinho</a>
+                <a href="#" class="btn"
+                    onclick="adicionarAoCarrinho('Café Gelado', 9.90, 'img/menu-5.png'); return false;">Adicione ao
+                    carrinho</a>
             </div>
 
             <div class="box">
                 <img src="img/menu-6.png" alt="item-6">
                 <h3>Café Coado</h3>
                 <div class="price">R$11,20 <span>R$15,00</span></div>
-                <a href="#" class="btn">Adicione ao carrinho</a>
+                <a href="#" class="btn"
+                    onclick="adicionarAoCarrinho('Café Coado', 11.20, 'img/menu-6.png'); return false;">Adicione ao
+                    carrinho</a>
             </div>
+
         </div>
     </section>
 
@@ -173,7 +220,7 @@
                     magnam eius quia, aliquam doloremque distinctio reiciendis! Repellat, aliquam porro animi hic illo
                     dolores totam necessitatibus.</p>
                 <img src="img/pic-3.png" alt="foto-cliente" class="user">
-                <h3>Rodrigo Silva</h3>]
+                <h3>Rodrigo Silva</h3>
                 <div class="stars">
                     <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/ffffff/star--v1.png"
                         alt="star--v1" />
@@ -208,6 +255,8 @@
                 alt="twitterx--v1" />
         </div>
     </section>
+
+    <script src="carrinho.js"></script>
 </body>
 
 </html>
