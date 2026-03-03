@@ -98,17 +98,19 @@ function esvaziarCarrinho() {
 }
 
 function togglePesquisa() {
-    const barra = document.getElementById('barra-pesquisa');
+    const painel = document.getElementById('painel-pesquisa');
+    const overlay = document.getElementById('overlay-pesquisa');
     const input = document.getElementById('input-pesquisa');
     const resultados = document.getElementById('resultados-pesquisa');
-    barra.classList.toggle('ativa');
+    
+    painel.classList.toggle ('aberto')
+    overlay.classList.toggle ('ativo')
 
-    if (barra.classList.contains('ativa')) {
+    if (painel.classList.contains('aberto')) {
         input.focus();
     } else {
         input.value = '';
         resultados.innerHTML = '';
-        resultados.classList.remove('ativo');
     }
 }
 
@@ -120,23 +122,22 @@ function pesquisarMenu() {
     resultados.innerHTML = '';
 
     if (termo.length === 0) {
-        resultados.classList.remove('ativo');
+        resultados.innerHTML = '<p class= "sem-resultados">Digite algo para buscar...</p>';
         return;
     }
 
     const encontrados = []
     boxes.forEach(box => {
-        const nome = box.querySelector('h3').textContent.toLowerCase();
+        const nome = box.querySelector('h3').textContent;
         const img = box.querySelector('img').src;
         const preco = box.querySelector('.price').textContent.trim();
-        if (nome.includes(termo)) {
+        if (nome.toLowerCase().includes(termo)) {
             encontrados.push({ nome, img, preco });
         }
     });
 
     if (encontrados.length === 0) {
         resultados.innerHTML = '<p class="sem-resultados">Nenhum item encontrado</p>'
-        resultados.classList.add('ativo');
         return;
     }
 
@@ -145,19 +146,17 @@ function pesquisarMenu() {
         div.classList.add('resultado-item');
         div.innerHTML = `
         <img src = "${item.img}" alt="${item.nome}">
-        <div>
+        <div class="resultado-item-info">
             <h4>${item.nome}</h4>
             <span>${item.preco.split(' ')[0]}</span>
         </div>
     `;
         div.onclick = () => {
-            document.getElementById('input-pesquisa').value = item.nome;
-            resultados.classList.remove('ativo');
+            adicionarAoCarrinho(item.nome, parseFloat(item.preco.replace('R$','').replace(',','.')), item.img);
+            togglePesquisa();
         };
         resultados.appendChild(div);
     });
-
-    resultados.classList.add('ativo');
 }
 
 function finalizarPedido() {

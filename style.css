@@ -61,10 +61,14 @@ section {
     font-size: 2rem;
 }
 
+.icons {
+    display: flex;
+    align-items: center;
+}
+
 .icons img {
     margin: 1rem;
     cursor: pointer;
-
 }
 
 .icons img:hover {

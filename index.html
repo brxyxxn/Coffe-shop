@@ -63,11 +63,17 @@
         </div>
     </div>
 
-    <div id="barra-pesquisa" class="barra-pesquisa">
-        <div class="pesquisa-wrapper">
-            <input type="text" id="input-pesquisa" placeholder="Buscar no menu..." oninput="pesquisarMenu()"> </input>
-            <div id="resultados-pesquisa" class="resultados-pesquisa"></div>
+    <div id="overlay-pesquisa" class="overlay-pesquisa" onclick="togglePesquisa()"></div>
+
+    <div id="painel-pesquisa" class="painel-pesquisa">
+        <div class="painel-header">
+            <h2>🔍 Buscar</h2>
+            <button class="fechar-painel" onclick="togglePesquisa()">✕</button>
         </div>
+        <div class="pesquisa-input-wrapper">
+            <input type="text" id="input-pesquisa" placeholder="Buscar no menu..." oninput="pesquisarMenu()" />
+        </div>
+        <div id="resultados-pesquisa" class="resultados-pesquisa-painel"></div>
     </div>
 
     <div class="home-container">
